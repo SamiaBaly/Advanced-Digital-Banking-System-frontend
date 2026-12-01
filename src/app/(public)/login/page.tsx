@@ -11,6 +11,7 @@ import { setCredentials } from "@/redux/slices/authSlice";
 export default function LoginPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -21,6 +22,31 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
+
+  // Demo accounts
+  const demoAccounts = {
+    admin: {
+      email: "admin@admin.com",
+      password: "Admin123",
+    },
+    customer: {
+      email: "customer@customer.com",
+      password: "Customer123",
+    },
+    staff: {
+      email: "hamida@hamida.com",
+      password: "Hamida123",
+    },
+  };
+
+  // Fill demo credentials
+  const fillDemoAccount = (role: "admin" | "customer" | "staff") => {
+    setFormData(demoAccounts[role]);
+    setShowPassword(false);
+    setRememberMe(false);
+    setMessage("");
+    setMessageType("");
+  };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -62,17 +88,16 @@ export default function LoginPage() {
         throw new Error("Invalid login response from server.");
       }
 
-      // Store authentication information for the current prototype.
-      // Store authentication information.
       const userId = data.user._id || data.user.id;
 
       if (!userId) {
         throw new Error("User ID is missing from login response.");
       }
 
+      // Save authentication information
       saveAuth(data.token, data.user);
 
-      // Update Redux authentication state.
+      // Update Redux authentication state
       dispatch(
         setCredentials({
           id: userId,
@@ -83,11 +108,7 @@ export default function LoginPage() {
         })
       );
 
-      
-
-      // Redirect according to user role.
-
-      // Redirect according to user role.
+      // Redirect according to user role
       const dashboardPath =
         data.user.role === "admin"
           ? "/admin/dashboard"
@@ -96,7 +117,6 @@ export default function LoginPage() {
             : "/customer/dashboard";
 
       router.push(dashboardPath);
-
 
       setFormData({
         email: "",
@@ -205,7 +225,7 @@ export default function LoginPage() {
             </div>
 
             {/* Heading */}
-            <div className="mb-9">
+            <div className="mb-7">
               <span className="text-sm font-bold uppercase tracking-[3px] text-[#176B87] dark:text-[#14B8A6]">
                 Welcome Back
               </span>
@@ -220,7 +240,50 @@ export default function LoginPage() {
               </p>
             </div>
 
-            {/* Form */}
+            {/* Demo Login Buttons */}
+            <div className="mb-7">
+              <p className="mb-3 text-sm font-semibold text-[#172B4D] dark:text-slate-200">
+                Try Demo Accounts
+              </p>
+
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() => fillDemoAccount("admin")}
+                  disabled={loading}
+                  className="rounded-xl border border-[#176B87]/20 bg-[#176B87]/5 px-2 py-3 text-xs font-bold text-[#176B87] transition hover:border-[#14B8A6] hover:bg-[#14B8A6]/10 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm dark:border-[#14B8A6]/20 dark:bg-[#14B8A6]/5 dark:text-[#14B8A6] dark:hover:bg-[#14B8A6]/10"
+                >
+                  <span className="mb-1 block text-lg">🛡️</span>
+                  Demo Admin
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => fillDemoAccount("customer")}
+                  disabled={loading}
+                  className="rounded-xl border border-[#176B87]/20 bg-[#176B87]/5 px-2 py-3 text-xs font-bold text-[#176B87] transition hover:border-[#14B8A6] hover:bg-[#14B8A6]/10 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm dark:border-[#14B8A6]/20 dark:bg-[#14B8A6]/5 dark:text-[#14B8A6] dark:hover:bg-[#14B8A6]/10"
+                >
+                  <span className="mb-1 block text-lg">👤</span>
+                  Demo Customer
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => fillDemoAccount("staff")}
+                  disabled={loading}
+                  className="rounded-xl border border-[#176B87]/20 bg-[#176B87]/5 px-2 py-3 text-xs font-bold text-[#176B87] transition hover:border-[#14B8A6] hover:bg-[#14B8A6]/10 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm dark:border-[#14B8A6]/20 dark:bg-[#14B8A6]/5 dark:text-[#14B8A6] dark:hover:bg-[#14B8A6]/10"
+                >
+                  <span className="mb-1 block text-lg">🏦</span>
+                  Demo Staff
+                </button>
+              </div>
+
+              <p className="mt-3 text-xs text-slate-400">
+                Select a demo account to automatically fill the login details.
+              </p>
+            </div>
+
+            {/* Login Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
 
               {/* Email */}
@@ -360,7 +423,7 @@ export default function LoginPage() {
             {/* Register Link */}
             <div className="mt-8 text-center">
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Dont have an account?{" "}
+                Don&apos;t have an account?{" "}
                 <Link
                   href="/register"
                   className="font-bold text-[#176B87] transition hover:text-[#14B8A6] dark:text-[#14B8A6] dark:hover:text-[#5EEAD4]"
