@@ -1,122 +1,89 @@
-# Advanced Digital Banking System – Backend
+# Advanced Digital Banking System – Frontend
 
-The backend of the Advanced Digital Banking System is built with **Node.js, Express.js, TypeScript, and MongoDB**. It provides secure REST APIs for customer banking operations, staff management, and administrative activities.
+A modern, responsive digital banking web application built with Next.js, TypeScript, Tailwind CSS, and Redux Toolkit. The application provides separate dashboards and banking services for Customers, Bank Staff, and Administrators.
 
 ## 🚀 Technologies Used
 
-- **Node.js** – JavaScript runtime
-- **Express.js 5** – Backend framework
-- **TypeScript** – Type-safe development
-- **MongoDB Atlas** – NoSQL database
-- **Mongoose** – MongoDB object modeling
-- **JWT** – Authentication and authorization
-- **bcrypt** – Password hashing
-- **CORS** – Cross-origin resource sharing
-- **dotenv** – Environment variable management
-- **tsx / nodemon** – Development tools
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- Redux Toolkit
+- RTK Query
+- Lucide React
+- next-themes
+- REST API Integration
 
 ## ✨ Features
 
-### 🔐 Authentication
-- User registration
-- User login
-- JWT-based authentication
-- Password hashing
-- Role-based authorization
-- Account approval workflow
+### 🌐 Public Website
+- Home Page
+- About Us
+- Banking Services
+- Security Information
+- Contact Us
+- User Registration and Login
 
-### 👤 Customer Management
-- Customer profile management
-- Customer account information
-- Customer status management
-- Customer approval and rejection
+### 👤 Customer Dashboard
+- Dashboard Overview
+- Bank Account Management
+- Money Transfer
+- Transaction History
+- Deposit and Withdrawal Requests
+- Notifications
+- Profile Management
+- Change Password
 
-### 💳 Account Management
-- Create and manage bank accounts
-- Savings and other account types
-- Account balance management
-- Account status management
+### 🏦 Bank Staff Dashboard
+- Staff Dashboard Overview
+- Pending Banking Requests
+- Deposit and Withdrawal Management
+- Loan Review and Disbursement
+- Transaction History
+- Notifications
+- Staff Profile and Verification
+- Staff Settings
 
-### 💸 Transaction Management
-- Money transfers
-- Debit and credit transactions
-- Transaction history
-- Transaction status tracking
-- Balance validation
-- Daily transfer limit validation
+### 🛡️ Admin Dashboard
+- Dashboard Analytics
+- Customer Management
+- Account Management
+- Transaction Management
+- Loan Management
+- Card Management
+- Staff Management
+- Reports and Analytics
+- Bank Settings
 
-### 🏦 Banking Requests
-- Deposit requests
-- Withdrawal requests
-- Staff request approval and rejection
-- Automatic account balance updates
-
-### 📄 Loan Management
-- Loan application management
-- Loan review and approval
-- Loan rejection
-- Loan disbursement
-- EMI calculation
-
-### 💳 Card Management
-- Bank card management
-- Card status management
-- Customer card operations
-
-### 🔔 Notifications
-- Customer notifications
-- Staff notifications
-- Read and unread notification management
-- Mark all notifications as read
-
-### 🛡️ Admin Management
-- Dashboard statistics
-- Customer management
-- Account management
-- Transaction management
-- Loan management
-- Card management
-- Staff management
-- Reports and analytics
-- Bank settings
-
-### 👨‍💼 Staff Management
-- Staff dashboard
-- Pending banking requests
-- Deposit and withdrawal review
-- Loan management
-- Transaction history
-- Staff profile and verification
-- Staff notifications
-- Staff settings
-
-### 🔒 Security
-- JWT authentication middleware
-- Role-based route protection
-- Password hashing
-- Input validation
-- Protected API endpoints
-- MongoDB transaction sessions for supported banking operations
+### 🎨 UI & UX
+- Fully Responsive Design
+- Light and Dark Mode
+- Modern Banking Interface
+- Reusable Components
+- Role-Based Protected Routes
+- User-Friendly Navigation
 
 ## 📁 Project Structure
 
 ```text
-backend/
-├── api/
-│   └── index.ts
+frontend/
+├── public/
+│   └── image/
 ├── src/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── utils/
-│   ├── app.ts
-│   └── server.ts
-├── vercel.json
+│   ├── app/
+│   │   ├── (public)/
+│   │   ├── (admin)/
+│   │   ├── (customer)/
+│   │   └── (staff)/
+│   ├── components/
+│   ├── redux/
+│   │   ├── api/
+│   │   ├── features/
+│   │   └── store.ts
+│   └── ...
+├── .env.local
+├── next.config.ts
 ├── package.json
-├── tsconfig.json
-└── .env
+└── tsconfig.json
 ```
 
 ## ⚙️ Installation & Setup
@@ -127,10 +94,10 @@ backend/
 git clone <your-repository-url>
 ```
 
-### 2. Navigate to Backend
+### 2. Navigate to Frontend
 
 ```bash
-cd backend
+cd frontend
 ```
 
 ### 3. Install Dependencies
@@ -141,42 +108,29 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file inside the backend directory.
+Create a `.env.local` file in the frontend root directory:
 
 ```env
-PORT=5002
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-CLIENT_URL=http://localhost:3000
-
-ADMIN_NAME=System Administrator
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=your_admin_password
+NEXT_PUBLIC_API_URL=http://localhost:5002/api
 ```
 
-Replace the example values with your actual configuration. Never commit your `.env` file or expose production credentials.
+For production, configure your deployed backend API URL.
 
-### 5. Run Development Server
+### 5. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-The backend API will run at:
+Open the application:
 
 ```text
-http://localhost:5002
+http://localhost:3000
 ```
 
-API base URL:
+## 🏗️ Production Build
 
-```text
-http://localhost:5002/api
-```
-
-## 🏗️ Build & Production
-
-Build the TypeScript project:
+Build the application:
 
 ```bash
 npm run build
@@ -185,63 +139,35 @@ npm run build
 Start the production server:
 
 ```bash
-npm start
+npm run start
 ```
 
-## 🔗 API Integration
+## 🔗 Backend Integration
 
-The backend exposes REST API endpoints for:
+The frontend communicates with the Express.js backend through REST APIs.
 
-- Authentication
-- Customer operations
-- Account management
-- Transactions
-- Banking requests
-- Loans
-- Cards
-- Notifications
-- Admin operations
-- Staff operations
-- Reports and settings
-
-The frontend communicates with these endpoints through Redux Toolkit Query.
-
-## 🗄️ Database
-
-The application uses MongoDB Atlas.
-
-**Database Name:**
+**Local Backend API:**
 
 ```text
-Advanced-Digital-Banking-System
+http://localhost:5002/api
 ```
 
-Mongoose is used to define schemas, models, relationships, and database operations.
-
-## ☁️ Deployment
-
-The backend is configured for deployment using Vercel.
-
-Production API URL:
+**Production Backend API:**
 
 ```text
 https://advanced-digital-banking-backend.vercel.app/api
 ```
 
-Configure the required environment variables in the deployment platform before deploying.
+Make sure the backend server and MongoDB connection are running before using the application locally.
 
-## 👩‍💻 Development
+## 🔐 Authentication & Authorization
 
-The backend follows a modular structure using:
+- JWT-based authentication
+- Authentication token management
+- Role-based access control
+- Protected routes
+- Separate dashboards for Customers, Bank Staff, and Administrators
 
-- Express routes for API endpoints
-- Mongoose models for database schemas
-- Middleware for authentication and authorization
-- TypeScript for type safety
-- MongoDB sessions for supported transactional operations
+## 🌙 Theme Support
 
----
-
-**Advanced Digital Banking System**
-
-A secure and reliable backend designed to power modern digital banking services.
+The application supports Light Mode and Dark Mode using `next
